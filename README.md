@@ -56,3 +56,13 @@ jupyter notebook detecting-ai-generated-text-truth-or-machine.ipynb
 - Training ran for a single epoch, so the model is an early baseline.
 - About 15% of human essays in the test split were flagged as AI.
 - The notebook's image attachment is not included in this repository, so that image will not render.
+
+## Future work
+
+- Train for more than one epoch, with early stopping on validation loss.
+- Unfreeze the DistilBERT backbone and fine-tune it with a lower learning rate.
+- Reduce false positives on human essays, the main source of error.
+- Balance the original imbalanced source with class weights or resampling.
+- Compare against a simple TF-IDF and logistic regression baseline.
+- Report accuracy per prompt, since the data uses two different prompts.
+- Add a small inference script that scores new essays from a file.
