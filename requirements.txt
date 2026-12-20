@@ -1,0 +1,8 @@
+tensorflow==2.18.0
+keras-core
+keras-nlp==0.18.1
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
