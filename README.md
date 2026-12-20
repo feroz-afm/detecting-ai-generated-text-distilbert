@@ -1,38 +1,48 @@
 # Detecting AI-Generated Text: Truth or Machine
 
-DistilBERT fine-tuned with KerasNLP to classify essays as human-written or AI-generated.
-
-## Dataset
-
-- `llm-detect-ai-generated-text` (Kaggle): `train_essays.csv` (1,378 essays across two prompts), `test_essays.csv`, and `train_prompts.csv`.
-- `daigt-proper-train-dataset` (Kaggle): `train_drcat_04.csv`, 44,206 extra labelled essays added to training.
-- The original training set is heavily imbalanced: the notebook reports 1,375 human essays and 3 AI essays.
-
-## Method
-
-- Concatenate the original and DAIGT training essays (45,584 in total).
-- Split 67% train / 33% test with `random_state=42`.
-- DistilBERT base (uncased) from KerasNLP, 512-token sequences, a 2-class head, Adam with learning rate 5e-4.
-- The backbone is frozen, so only the classification head is trained.
-- One epoch, batch size 64.
+A binary classifier that labels an essay as **human-written (0)** or **AI-generated (1)**.
+It fine-tunes DistilBERT from KerasNLP on the Kaggle *LLM - Detect AI Generated Text* competition data, plus the extra labelled DAIGT essays.
 
 ## Results
+
+On the held-out 33% test split (15,043 essays), the model gets **about 89.6% accuracy** (13,472 correct).
 
 | Split | Accuracy | Loss |
 |---|---|---|
 | Train (final epoch) | 92.66% | 0.1779 |
 | Validation | 89.56% | 0.2725 |
 
-Held-out confusion matrix (15,043 samples), accuracy about 89.6%:
+Most errors are human essays flagged as AI. Of 10,239 human essays in the test split, 1,548 were misclassified. Only 23 of 4,804 AI essays were missed.
 
-| True \ Predicted | Human | AI |
-|---|---|---|
-| Human | 8,691 | 1,548 |
-| AI | 23 | 4,781 |
+## Repository contents
 
-## How to run
+| File | Purpose |
+|---|---|
+| `detecting-ai-generated-text-truth-or-machine.ipynb` | Full pipeline: data exploration, preprocessing, model, training, evaluation |
+| `requirements.txt` | Pinned TensorFlow 2.18 and KerasNLP 0.18.1 |
+| `.gitignore` | Ignores caches, virtual environments and generated submissions |
 
-The notebook was written for Kaggle with a GPU. To run it elsewhere, point `DATA_DIR` and the DAIGT CSV path at local copies of the datasets, then:
+## Dataset
+
+- **`llm-detect-ai-generated-text`** (Kaggle): `train_essays.csv` has 1,378 essays across two prompts. `test_essays.csv` and `train_prompts.csv` are also used.
+- **`daigt-proper-train-dataset`** (Kaggle): `train_drcat_04.csv` adds 44,206 labelled essays to training.
+- The original training set is heavily imbalanced: the notebook reports 1,375 human essays and only 3 AI essays.
+
+## Method
+
+1. Concatenate the original and DAIGT training essays (45,584 in total).
+2. Split 67% train / 33% test with `random_state=42`.
+3. Load DistilBERT base (uncased) from KerasNLP, with 512-token sequences and a 2-class head.
+4. Freeze the backbone, so only the classification head is trained.
+5. Compile with Adam (learning rate 5e-4) and sparse categorical cross-entropy from logits.
+6. Train for one epoch with batch size 64.
+
+## Quick start
+
+The notebook was written for Kaggle with a GPU. To run it elsewhere:
+
+1. Download both Kaggle datasets and point `DATA_DIR` and the DAIGT CSV path in the notebook to your local copies.
+2. Install the dependencies and open the notebook:
 
 ```bash
 pip install -r requirements.txt
@@ -41,6 +51,6 @@ jupyter notebook detecting-ai-generated-text-truth-or-machine.ipynb
 
 ## Limitations
 
-- Training ran for a single epoch.
-- About 15% of human essays in the held-out split were flagged as AI (1,548 of 10,239).
-- The notebook's image attachment is not included in the repository, so that image will not render.
+- Training ran for a single epoch, so the model is an early baseline.
+- About 15% of human essays in the test split were flagged as AI.
+- The notebook's image attachment is not included in this repository, so that image will not render.
