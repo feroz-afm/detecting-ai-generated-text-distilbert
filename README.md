@@ -12,6 +12,8 @@ On the held-out 33% test split (15,043 essays), the model gets **about 89.6% acc
 | Train (final epoch) | 92.66% | 0.1779 |
 | Validation | 89.56% | 0.2725 |
 
+![Confusion matrix on the held-out split](docs/confusion_matrix.png)
+
 Most errors are human essays flagged as AI. Of 10,239 human essays in the test split, 1,548 were misclassified. Only 23 of 4,804 AI essays were missed.
 
 ## Repository contents
