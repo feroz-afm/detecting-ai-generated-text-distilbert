@@ -15,3 +15,17 @@ DistilBERT fine-tuned with KerasNLP to classify essays as human-written or AI-ge
 - DistilBERT base (uncased) from KerasNLP, 512-token sequences, a 2-class head, Adam with learning rate 5e-4.
 - The backbone is frozen, so only the classification head is trained.
 - One epoch, batch size 64.
+
+## Results
+
+| Split | Accuracy | Loss |
+|---|---|---|
+| Train (final epoch) | 92.66% | 0.1779 |
+| Validation | 89.56% | 0.2725 |
+
+Held-out confusion matrix (15,043 samples), accuracy about 89.6%:
+
+| True \ Predicted | Human | AI |
+|---|---|---|
+| Human | 8,691 | 1,548 |
+| AI | 23 | 4,781 |
