@@ -38,3 +38,9 @@ The notebook was written for Kaggle with a GPU. To run it elsewhere, point `DATA
 pip install -r requirements.txt
 jupyter notebook detecting-ai-generated-text-truth-or-machine.ipynb
 ```
+
+## Limitations
+
+- Training ran for a single epoch.
+- About 15% of human essays in the held-out split were flagged as AI (1,548 of 10,239).
+- The notebook's image attachment is not included in the repository, so that image will not render.
