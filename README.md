@@ -29,3 +29,12 @@ Held-out confusion matrix (15,043 samples), accuracy about 89.6%:
 |---|---|---|
 | Human | 8,691 | 1,548 |
 | AI | 23 | 4,781 |
+
+## How to run
+
+The notebook was written for Kaggle with a GPU. To run it elsewhere, point `DATA_DIR` and the DAIGT CSV path at local copies of the datasets, then:
+
+```bash
+pip install -r requirements.txt
+jupyter notebook detecting-ai-generated-text-truth-or-machine.ipynb
+```
